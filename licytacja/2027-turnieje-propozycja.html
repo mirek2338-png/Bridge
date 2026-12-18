@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propozycja turniejów na rok 2027</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #f5f7fa 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a5276;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, #2980b9, #5dade2, #2980b9);
+            border-radius: 2px;
+            margin-bottom: 40px;
+        }
+
+        .turniej {
+            background: #f8fbfd;
+            border-left: 5px solid #2980b9;
+            border-radius: 10px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .turniej:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(41, 128, 185, 0.15);
+        }
+
+        .turniej h2 {
+            color: #1a5276;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .turniej h2 .numer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #2980b9;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .turniej ul {
+            list-style: none;
+            padding-left: 42px;
+        }
+
+        .turniej ul li {
+            position: relative;
+            padding: 5px 0 5px 20px;
+            color: #34495e;
+        }
+
+        .turniej ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #5dade2;
+            font-weight: bold;
+        }
+
+        .etapy {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-left: 42px;
+            margin-top: 8px;
+        }
+
+        .etap {
+            background: #d6eaf8;
+            color: #1a5276;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .zasady {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            border-radius: 10px;
+            padding: 25px 30px;
+            margin-top: 30px;
+        }
+
+        .zasady h2 {
+            color: #b9770e;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .zasady ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .zasady ul li {
+            position: relative;
+            padding: 6px 0 6px 28px;
+            color: #34495e;
+        }
+
+        .zasady ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            color: #95a5a6;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .turniej, .zasady {
+                padding: 20px;
+            }
+
+            .etapy, .turniej ul {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Turnieje w 2027 rok</h1>
+        <p class="subtitle">Harmonogram zawodów oraz zasady punktacji</p>
+        <div class="divider"></div>
+
+        <div class="turniej">
+            <h2>
+                <span class="numer">1</span>
+                Turniej o Puchary Burmistrza Miasta Ustka
+            </h2>
+            <p style="padding-left: 42px; color: #34495e;">Turniej dwuetapowy:</p>
+            <div class="etapy">
+                <span class="etap">I etap: styczeń – maj</span>
+                <span class="etap">II etap: wrzesień – grudzień</span>
+            </div>
+        </div>
+
+        <div class="turniej">
+            <h2>
+                <span class="numer">2</span>
+                Turniej o Puchary Grand Lubicz
+            </h2>
+            <p style="padding-left: 42px; color: #34495e;">Turniej jednoetapowy – edycja letnia:</p>
+            <div class="etapy">
+                <span class="etap">Termin: maj – wrzesień</span>
+            </div>
+        </div>
+
+        <div class="turniej">
+            <h2>
+                <span class="numer">3</span>
+                Turniej o Puchary OSiR
+            </h2>
+            <p style="padding-left: 42px; color: #34495e;">Turniej jednoetapowy:</p>
+            <div class="etapy">
+                <span class="etap">Termin: wrzesień – grudzień</span>
+            </div>
+        </div>
+
+        <div class="zasady">
+            <h2>Zasady punktacji i zakończenie</h2>
+            <ul>
+                <li>Dla każdego z turniejów prowadzona będzie <strong>oddzielna punktacja długofalowa</strong>.</li>
+                <li>Szczegółowy sposób przyznawania punktów określi <strong>regulamin szczegółowy</strong>.</li>
+                <li>Turniej nr 1 oraz Turniej nr 3 zakończą się w grudniu <strong>uroczystym spotkaniem</strong> połączonym z wręczeniem pucharów ufundowanych przez ich patronów.</li>
+            </ul>
+        </div>
+
+        <footer>
+            Harmonogram turniejów &middot; rok 2027
+        </footer>
+    </div>
+</body>
+</html>

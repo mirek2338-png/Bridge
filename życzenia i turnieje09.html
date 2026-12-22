@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
@@ -172,6 +172,7 @@ body {
 .blok-turnieju {
     display: block; width: 100%; box-sizing: border-box;
     background: #8c9aa9; border-radius: 10px; padding: 10px; overflow: hidden;
+    margin: 15px 0;
 }
 .podium-scena {
     display: flex; align-items: center; justify-content: center; gap: 20px;
@@ -269,6 +270,264 @@ body {
     border-color: #64b5f6;
     box-shadow: 0 6px 16px rgba(100,181,246,.5);
 }
+
+/* ===== MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH ===== */
+#zyczenia-blok {
+    background: #fff;
+    margin: 15px 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    overflow: hidden;
+    padding: 20px;
+}
+#zyczenia-uklad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    min-height: 380px;
+}
+.zyczenia-bok {
+    flex: 0 0 auto;
+    width: auto;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 3px 8px rgba(0,0,0,.1);
+}
+.zyczenia-bok img {
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+.zyczenia-bok:hover img { transform: scale(1.08); }
+
+#zyczenia-koperta {
+    flex: 1 1 auto;
+    max-width: 560px;
+    min-height: 360px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .25s ease;
+}
+#zyczenia-koperta:hover { transform: translateY(-3px); }
+#zyczenia-koperta:focus-visible {
+    outline: 3px solid #38afe7;
+    outline-offset: 4px;
+}
+
+/* ---- TŁO NOCNEGO NIEBA W KOPERCIE ---- */
+.zk-nocne-niebo {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 45%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 10% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 75%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 30% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+        linear-gradient(180deg, #0a1a3a 0%, #142a52 45%, #1e3a6b 100%);
+    opacity: 0;
+    transition: opacity .5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+#zyczenia-koperta.otwarta .zk-nocne-niebo { opacity: 1; }
+
+/* ---- POŁÓWKI KOPERTY ---- */
+.zk-polowa {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #fffdf7;
+    border: 3px solid #c9a227;
+    transition: transform 1s cubic-bezier(.7,0,.3,1);
+    overflow: hidden;
+    z-index: 3;
+}
+.zk-polowa.gora {
+    top: 0;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+}
+.zk-polowa.dol {
+    bottom: 0;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+}
+
+.zk-zawartosc {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity .4s ease;
+    padding: 15px;
+    z-index: 4;
+}
+.zk-zawartosc .zk-emoji {
+    font-size: clamp(40px, 8vmin, 80px);
+    animation: zk-puls 1.8s ease-in-out infinite;
+}
+.zk-zawartosc h2 {
+    color: #0b3d2e;
+    font-size: clamp(16px, 3.5vmin, 26px);
+    margin: 10px 0 5px;
+    font-family: Georgia, serif;
+}
+.zk-zawartosc p {
+    color: #666;
+    font-size: clamp(12px, 2.2vmin, 15px);
+    font-style: italic;
+    margin: 0;
+    font-family: Georgia, serif;
+}
+@keyframes zk-puls {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+}
+#zyczenia-koperta.otwarta .zk-polowa.gora { transform: translateY(-100%); }
+#zyczenia-koperta.otwarta .zk-polowa.dol  { transform: translateY(100%); }
+#zyczenia-koperta.otwarta .zk-zawartosc   { opacity: 0; }
+#zyczenia-koperta.otwarta { pointer-events: none; }
+
+/* ---- PŁATKI ŚNIEGU WEWNĄTRZ KOPERTY ---- */
+#zk-snieg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 12px;
+    display: none;
+}
+#zyczenia-koperta.otwarta #zk-snieg { display: block; }
+
+.zk-platek {
+    position: absolute;
+    top: -10%;
+    color: #fff;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: zk-spadanie-snieg linear forwards;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
+    text-shadow: 0 0 6px rgba(255,255,255,.8);
+}
+@keyframes zk-spadanie-snieg {
+    0%   { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(420px) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================================
+   NAKŁADKA Z POCZTÓWKĄ (pojawia się płynnie, nie wyskakuje)
+   ============================================================ */
+#zyczenia-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 15, 35, .92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .9s ease;
+    padding: 20px;
+}
+#zyczenia-overlay.pokaz {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#zyczenia-overlay img.zk-pocztowka {
+    max-width: 92vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(255,215,0,.25);
+    border: 4px solid #c9a227;
+    background: #fff;
+    transform: scale(.82) translateY(30px);
+    opacity: 0;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s ease;
+}
+#zyczenia-overlay.pokaz img.zk-pocztowka {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+#zk-overlay-cofnij {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10001;
+    padding: 12px 22px;
+    border: 2px solid #c9a227;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #fffdf7 0%, #f5edda 100%);
+    color: #0b3d2e;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.5);
+    transition: all .25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+#zk-overlay-cofnij:hover {
+    background: linear-gradient(to bottom, #ffd700 0%, #e6be00 100%);
+    border-color: #b8860b;
+    transform: translateY(-2px);
+}
+#zk-overlay-cofnij:active { transform: translateY(0) scale(.97); }
+
+@media (max-width: 900px) {
+    #zyczenia-uklad {
+        flex-direction: column;
+        min-height: auto;
+        gap: 12px;
+    }
+    .zyczenia-bok {
+        width: 100%;
+        height: 160px;
+        order: 2;
+    }
+    #zyczenia-koperta {
+        order: 1;
+        width: 100%;
+        min-height: 340px;
+        max-width: 100%;
+    }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+    #zyczenia-uklad { min-height: 280px; }
+    .zyczenia-bok { width: 120px; height: 240px; }
+    #zyczenia-koperta { min-height: 260px; }
+}
 </style>
 </head>
 <body>
@@ -277,10 +536,7 @@ body {
 <div class="naglowek-kontener">
     <div class="naglowek-logo">
         <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
-
-        <!--***<img src="./image/grand.jpg" alt="Logo sponsora" class="logo-sponsor-naglowek">***-->
-
-        <img src="./image/OSiR" alt="Logo sponsora" class="logo-sponsor-naglowek">
+        <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
     </div>
     <div class="naglowek-tytul">
         <h1>&#x1F4C6; Nasz brydż<br>&nbsp;Ustka</h1>
@@ -290,10 +546,57 @@ body {
         <div>Skarbnik: Jarek Dymnicki kom.607 884 489 mail: jard1212@wp.pl</div>
         <div>Admin: Mirek Całka kom.797 802 411 mail: mirek2338@gmail.com</div>
         <div>Admin: Olga Jackiewicz kom.669 375 189 mail: olga.jackiewicz@gmail.com</div>
-</div>
+    </div>
 </div>
 
-    <!-- PODIUM -->
+<!-- ===================== MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH ===================== -->
+<div id="zyczenia-blok">
+  <div id="zyczenia-uklad">
+
+    <!-- LEWE ZDJĘCIE -->
+    <div class="zyczenia-bok">
+      <img src="image/Ustka.jpg" alt="Turniej">
+    </div>
+
+    <!-- KOPERTA -->
+    <div id="zyczenia-koperta" tabindex="0" role="button"
+         aria-label="Kliknij lub naciśnij Enter, aby rozerwać kopertę">
+
+      <div class="zk-nocne-niebo"></div>
+      <div id="zk-snieg"></div>
+
+      <div class="zk-polowa gora"></div>
+      <div class="zk-polowa dol"></div>
+
+      <div class="zk-zawartosc">
+        <span class="zk-emoji">💌</span>
+        <h2>Życzenia świąteczne</h2>
+        <p>Kliknij lub naciśnij <strong>Enter</strong>, aby rozerwać kopertę</p>
+      </div>
+    </div>
+
+    <!-- PRAWE ZDJĘCIE -->
+    <div class="zyczenia-bok">
+      <img src="image/Ustka.jpg" alt="Turniej">
+    </div>
+
+  </div>
+</div>
+<!-- ===================== KONIEC MODUŁU ŻYCZEŃ ===================== -->
+
+<!-- LICYTACJA -->
+<div class="turniej-blok">
+    <div class="licytacja-tresc">
+        <div class="data-turnieju">
+            Ustka 2027: kalendarz turniejów Ustka 2027
+        </div>
+        <div class="przyciski">
+            <a href="licytacja/2027-turnieje-propozycja.html" class="btn">Harmonogram</a>
+        </div>
+    </div>
+</div>
+
+<!-- PODIUM -->
 <div class="blok-turnieju">
     <div class="podium-scena">
         <div class="pole-tekstowe pole-lewe pole-klikalne"
@@ -314,56 +617,6 @@ body {
     </div>
 </div>
 
-<!-- Licytacja  -->
-<div class="turniej-blok">
-    <div class="licytacja-tresc">
-        <div class="data-turnieju">
-            Ustka 2027: kalendarz turniejów Ustka 2027
-        </div>
-        <div class="przyciski">
-            <a href="licytacja/2027-turnieje-propozycja.html" class="btn">Harmonogram</a>
-        </div>
-    </div>
-</div>
-
-<!-- Licytacja 
-<div class="turniej-blok">
-    <div class="Licytacja-tresc">
-        <div class="data-turnieju">
-           &#128214Vademecum brydżysty: proste konwencje licytacyjne i zasady wistu       
-        </div>
-        <div class="przyciski">
-            <a href="licytacja/licytacja03.html" class="btn">Licytacja w indyku</a>
-     <a href="licytacja/wisty03.html" class="btn">Wist</a>
-   </div>
-    </div>
-</div>
-</div> -->
-
-<!-- TURNIEJ Z LOGO 
-<div class="turniej-blok z-logo">
-    <div class="turniej-tresc">
-        <div class="data-turnieju">
-            📆 Turniej 2026-12-08          <span class="zloty-tekst">7. Jesienne Grand Prix o Puchar Prezesa OSiR Ustka 2026 Zakończone </span>
-        </div>
-        <div class="przyciski">
-            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2026_12_08_wyniki_131.txt" class="btn">Wyniki</a>
-            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2026_12_08_historia_131.txt" class="btn">Historia</a>
-            <a href="turnieje/1208UF.html" class="btn">Długa Fala</a>
-            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2026_12_08_protokoly_131.txt" class="btn">Protokóły</a>
-            <a href="Archiwa/Biuletyn/2026_09_12/1208UB.html" class="btn btn-przesuniety">Boguś omawia</a>
-            <a href="shared/Reg7OSiR.html" class="btn">Regulamin</a>
-            <a href="shared/Ikona na telefonie.html" class="btn">Ikona na telefonie</a>
-        </div>
-    </div>
-    <div class="logo-sponsora-kontener">
-        <img src="image/OSiR" alt="Logo sponsora" class="logo-sponsora">
-    </div>
-</div>    -->
-
-
-
-
 <!-- ARCHIWUM -->
 <div class="turniej-blok">
     <div class="data-turnieju">📦 Archiwum turniejów i nie tylko</div>
@@ -377,7 +630,6 @@ body {
     <!-- ===== BIULETYN ===== -->
     <div id="biuletyn-archiwum" class="archiwum-content" hidden>
         <div class="folder-tree">
-
             <button class="folder-toggle">📂 2026_01_09</button>
             <div class="folder-content" hidden>
                 <ul class="file-list">
@@ -406,7 +658,7 @@ body {
                     <li><a href="Archiwa/Biuletyn/2026_01_09/0818UB.html">0818UB.html</a></li>
                     <li><a href="Archiwa/Biuletyn/2026_01_09/0825UB.html">0825UB.html</a></li>
                     <li><a href="Archiwa/Biuletyn/2026_01_09/0901UB.html">0901UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0908UB.html">0908UB.html</a></li>                    
+                    <li><a href="Archiwa/Biuletyn/2026_01_09/0908UB.html">0908UB.html</a></li>
                 </ul>
             </div>
 
@@ -426,7 +678,6 @@ body {
                     <li><a href="Archiwa/Biuletyn/2026_09_12/1208UB.html">1208UB.html</a></li>
                 </ul>
             </div>
-
         </div>
     </div>
 
@@ -484,13 +735,13 @@ body {
                 </div>
             </div>
         </div>
-                <div class="folder-tree">
+        <div class="folder-tree">
             <button class="folder-toggle">📂 7 GP OSiR</button>
             <div class="folder-content" hidden>
                 <div class="galeria-zdjec">
-                     <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/00.jpg" target="_blank" rel="noopener">
+                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/00.jpg" target="_blank" rel="noopener">
                         <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/00.jpg" alt="7 GP OSiR">
-                    </a> 
+                    </a>
                     <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/01.jpg" target="_blank" rel="noopener">
                         <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/01.jpg" alt="7 GP OSiR">
                     </a>
@@ -508,7 +759,7 @@ body {
                     </a>
                     <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.jpg" target="_blank" rel="noopener">
                         <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.jpg" alt="7 GP OSiR">
-                    </a> 
+                    </a>
                     <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.png" target="_blank" rel="noopener">
                         <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.png" alt="7 GP OSiR">
                     </a>
@@ -537,9 +788,18 @@ body {
     </div>
 </div>
 
+<!-- ===================== NAKŁADKA Z POCZTÓWKĄ ===================== -->
+<div id="zyczenia-overlay" aria-hidden="true">
+  <img src="image/zyczenia.jpg" alt="Życzenia świąteczne od Klubu Brydża Sportowego Ustka" class="zk-pocztowka">
+</div>
+<button id="zk-overlay-cofnij" type="button" aria-label="Cofnij i zamknij pocztówkę">
+  ⬅ Cofnij
+</button>
+<!-- ===================== KONIEC NAKŁADKI ===================== -->
+
 <script>
 /* =====================================================================
-   SKALOWANIE CAŁEJ STRONY DO SZEROKOŚCI EKRANU (bez zawijania)
+   SKALOWANIE CAŁEJ STRONY DO SZEROKOŚCI EKRANU
    ===================================================================== */
 (function () {
     var body = document.body;
@@ -572,7 +832,7 @@ body {
     setTimeout(skaluj, 1000);
 })();
 
-/* ---- Archiwum: główne przyciski (Biuletyn / Długa Fala / Zdjęcia) ---- */
+/* ---- Archiwum: główne przyciski ---- */
 document.querySelectorAll('.toggle-archiwum').forEach(function (button) {
     button.addEventListener('click', function () {
         var targetDiv = document.getElementById(this.getAttribute('data-target'));
@@ -584,9 +844,7 @@ document.querySelectorAll('.toggle-archiwum').forEach(function (button) {
     });
 });
 
-/* ---- Archiwum: rozwijanie folderów ----
-   Używamy nextElementSibling – nie potrzeba już ID ani data-target
-   w przyciskach folderów. Zero ryzyka duplikatów i literówek. */
+/* ---- Archiwum: rozwijanie folderów ---- */
 document.querySelectorAll('.folder-toggle').forEach(function (button) {
     button.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -597,7 +855,7 @@ document.querySelectorAll('.folder-toggle').forEach(function (button) {
     });
 });
 
-/* ---- Fioletowe pola: otwarcie w tej samej karcie ---- */
+/* ---- Fioletowe pola ---- */
 document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
     var otworz = function () {
         var plik = pole.getAttribute('data-plik');
@@ -608,6 +866,105 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); otworz(); }
     });
 });
+
+/* =====================================================================
+   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — logika
+   ===================================================================== */
+(function () {
+  const koperta   = document.getElementById('zyczenia-koperta');
+  const sniegBox  = document.getElementById('zk-snieg');
+  const overlay   = document.getElementById('zyczenia-overlay');
+  const cofnijBtn = document.getElementById('zk-overlay-cofnij');
+  if (!koperta || !sniegBox || !overlay) return;
+
+  let otwarta = false;
+  let timeoutSnieg = null;
+  let timeoutOverlay = null;
+
+  /* --- PŁATKI ŚNIEGU WEWNĄTRZ KOPERTY --- */
+  function sypSnieg(czasMs) {
+    const znaki = ['❄', '❅', '❆', '✻', '✼', '❉'];
+    const start = performance.now();
+    const interwal = setInterval(() => {
+      const p = document.createElement('span');
+      p.className = 'zk-platek';
+      p.textContent = znaki[Math.floor(Math.random() * znaki.length)];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.fontSize = (12 + Math.random() * 22) + 'px';
+      p.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      p.style.opacity = 0.7 + Math.random() * 0.3;
+      sniegBox.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+      if (performance.now() - start > czasMs) clearInterval(interwal);
+    }, 60);
+    return interwal;
+  }
+
+  /* --- RESET KOPERTY --- */
+  function resetKoperty() {
+    otwarta = false;
+    koperta.classList.remove('otwarta');
+    overlay.classList.remove('pokaz');
+    sniegBox.innerHTML = '';
+    if (timeoutSnieg) { clearInterval(timeoutSnieg); timeoutSnieg = null; }
+    if (timeoutOverlay) { clearTimeout(timeoutOverlay); timeoutOverlay = null; }
+  }
+
+  /* --- ROZERWANIE KOPERTY --- */
+  function rozerwij() {
+    if (otwarta) return;
+    otwarta = true;
+
+    // 1) otwarcie koperty – bez zmiany szerokości
+    koperta.classList.add('otwarta');
+
+    // 2) płatki śniegu – sypią się przez 4 sekundy
+    timeoutSnieg = sypSnieg(4000);
+
+    // 3) po 3,5 s pocztówka pojawia się PŁYNNIE (fade-in + scale)
+    timeoutOverlay = setTimeout(() => {
+      overlay.classList.add('pokaz');
+    }, 3500);
+  }
+
+  /* --- COFNIJ (zamknij nakładkę, zresetuj kopertę) --- */
+  function cofnij() {
+    resetKoperty();
+  }
+
+  if (cofnijBtn) {
+    cofnijBtn.addEventListener('click', cofnij);
+  }
+
+  /* --- OTWIERANIE --- */
+  koperta.addEventListener('click', rozerwij);
+  koperta.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    rozerwij();
+  }, { passive: false });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && otwarta) {
+      cofnij();
+      return;
+    }
+    if (otwarta) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (document.activeElement === koperta) {
+        e.preventDefault();
+        rozerwij();
+      }
+    }
+  });
+
+  /* --- POWRÓT ZE STRONY Z ŻYCZENIAMI (przycisk Wstecz) --- */
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      resetKoperty();
+    }
+  });
+})();
 </script>
 
 </body>

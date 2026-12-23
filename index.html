@@ -291,20 +291,19 @@ body {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    align-items: center;         /* koperta wyśrodkowana pionowo względem zdjęć */
+    align-items: center;
     justify-content: center;
     gap: 20px;
     position: relative;
     width: 100%;
-    height: 340px;               /* stała wysokość bloku = wysokość koperty */
+    height: 340px;
     min-height: 340px;
 }
 
-/* Boczne zdjęcia – wypełniają całe pole (cover), stała wysokość 300px */
 .zyczenia-bok {
     flex: 0 0 auto;
     width: 220px;
-    height: 300px;               /* niższe niż koperta (340px) */
+    height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -318,17 +317,16 @@ body {
 .zyczenia-bok img {
     width: 100%;
     height: 100%;
-    object-fit: cover;           /* zdjęcie wypełnia CAŁE pole */
+    object-fit: cover;
     display: block;
     transition: transform .4s ease;
 }
 .zyczenia-bok:hover img { transform: scale(1.08); }
 
-/* Koperta – WYŻSZA niż zdjęcia, wyśrodkowana pionowo, węższa */
 #zyczenia-koperta {
     flex: 1 1 auto;
     max-width: 620px;
-    height: 340px;               /* wyższa niż zdjęcia (300px) */
+    height: 340px;
     min-height: 340px;
     position: relative;
     cursor: pointer;
@@ -363,13 +361,62 @@ body {
 }
 #zyczenia-koperta.otwarta .zk-nocne-niebo { opacity: 1; }
 
+/* ---- CHOINKA I KSIĘŻYC W ZŁOTYM PODZIALE ----
+   Scena wypełnia całą kopertę. Elementy ustawione na osi poziomej
+   w proporcji 1 : 1,618 (złoty podział).
+   Choinka po lewej (mniejsza część), księżyc po prawej (większa część).
+   Pionowo: choinka przy dolnej krawędzi, księżyc w górnej części. */
+.zk-zlota-scena {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s ease .35s;
+}
+#zyczenia-koperta.otwarta .zk-zlota-scena { opacity: 1; }
+
+.zk-choinka,
+.zk-ksiezyc {
+    position: absolute;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 220, 120, .85));
+    will-change: transform;
+}
+
+/* Choinka – lewa część złotego podziału (1/φ² ≈ 38,2% szerokości) */
+.zk-choinka {
+    left: 6%;
+    bottom: 8%;
+    font-size: clamp(46px, 9vmin, 96px);
+    transform-origin: bottom center;
+    animation: zk-choinka-sway 3.2s ease-in-out infinite;
+}
+@keyframes zk-choinka-sway {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50%      { transform: rotate(2deg) scale(1.03); }
+}
+
+/* Księżyc – prawa część złotego podziału (1/φ ≈ 61,8% od lewej) */
+.zk-ksiezyc {
+    left: 61.8%;
+    top: 12%;
+    font-size: clamp(40px, 8vmin, 88px);
+    transform: translateX(-50%);
+    animation: zk-ksiezyc-glow 4s ease-in-out infinite;
+}
+@keyframes zk-ksiezyc-glow {
+    0%, 100% { transform: translateX(-50%) scale(1);   filter: drop-shadow(0 0 10px rgba(255,235,150,.8)); }
+    50%      { transform: translateX(-50%) scale(1.06); filter: drop-shadow(0 0 18px rgba(255,235,150,1)); }
+}
+
 /* ---- POŁÓWKI KOPERTY ---- */
 .zk-polowa {
     position: absolute;
     left: 0;
     width: 100%;
     height: 50%;
-    background: #fffdf7;
+    background: #ecf0a2;
     border: 3px solid #c9a227;
     transition: transform 1s cubic-bezier(.7,0,.3,1);
     overflow: hidden;
@@ -453,7 +500,7 @@ body {
 }
 
 /* ============================================================
-   NAKŁADKA Z POCZTÓWKĄ
+   NAKŁADKA Z POCZTÓWKĄ — MAKSYMALNY ROZMIAR DOSTOSOWANY DO EKRANU
    ============================================================ */
 #zyczenia-overlay {
     position: fixed;
@@ -466,7 +513,8 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity .9s ease;
-    padding: 20px;
+    padding: 12px;
+    box-sizing: border-box;
 }
 #zyczenia-overlay.pokaz {
     opacity: 1;
@@ -474,15 +522,17 @@ body {
 }
 
 #zyczenia-overlay img.zk-pocztowka {
-    max-width: 92vw;
-    max-height: 88vh;
-    width: auto;
-    height: auto;
+    /* Maksymalny rozmiar: szerokość i wysokość ograniczone do viewportu,
+       proporcje zachowane przez object-fit: contain */
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
     object-fit: contain;
-    border-radius: 14px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(255,215,0,.25);
-    border: 4px solid #c9a227;
-    background: #fff;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+    background: transparent;
     transform: scale(.82) translateY(30px);
     opacity: 0;
     transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s ease;
@@ -531,6 +581,12 @@ body {
       <div class="zk-nocne-niebo"></div>
       <div id="zk-snieg"></div>
 
+      <!-- CHOINKA I KSIĘŻYC W ZŁOTYM PODZIALE -->
+      <div class="zk-zlota-scena" aria-hidden="true">
+        <div class="zk-choinka">🎄</div>
+        <div class="zk-ksiezyc">🌙</div>
+      </div>
+
       <div class="zk-polowa gora"></div>
       <div class="zk-polowa dol"></div>
 
@@ -558,7 +614,7 @@ body {
         </div>
         <div class="przyciski">
             <a href="licytacja/2027-turnieje-propozycja.html" class="btn">Harmonogram</a>
-            <a href="licytacja/terminy_2027.html" class="btn">Harmonogram szczegółowy</a>
+            <a href="licytacja/terminy-2027.html" class="btn">Harmonogram szczegółowy</a>
         </div>
     </div>
 </div>

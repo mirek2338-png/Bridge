@@ -274,7 +274,7 @@ body {
 /* ============================================================
    MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — PEŁNA SZEROKOŚĆ EKRANU
    Układ ZAWSZE poziomy: zdjęcie | koperta | zdjęcie
-   (skalowany razem z całą stroną przez zoom w JS — jak podium)
+   Blok wyższy (300px), zdjęcia 300x220, koperta WYŻSZA niż zdjęcia (340px)
    ============================================================ */
 #zyczenia-blok {
     background: #fff;
@@ -289,45 +289,47 @@ body {
 }
 #zyczenia-uklad {
     display: flex;
-    flex-direction: row;          /* ZAWSZE poziomo — nigdy column */
-    flex-wrap: nowrap;            /* nigdy nie zawija pod kopertę */
-    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;         /* koperta wyśrodkowana pionowo względem zdjęć */
     justify-content: center;
     gap: 20px;
     position: relative;
     width: 100%;
-    min-height: 400px;
+    height: 340px;               /* stała wysokość bloku = wysokość koperty */
+    min-height: 340px;
 }
 
-/* Boczne zdjęcia – STAŁE wymiary jak w bloku podium */
+/* Boczne zdjęcia – wypełniają całe pole (cover), stała wysokość 300px */
 .zyczenia-bok {
     flex: 0 0 auto;
-    width: 220px;          /* stała szerokość */
-    height: 360px;         /* stała wysokość */
+    width: 220px;
+    height: 300px;               /* niższe niż koperta (340px) */
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: #e9ecef;
     border: 2px solid #e0e0e0;
     box-shadow: 0 3px 8px rgba(0,0,0,.1);
 }
 .zyczenia-bok img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover;           /* zdjęcie wypełnia CAŁE pole */
     display: block;
     transition: transform .4s ease;
 }
 .zyczenia-bok:hover img { transform: scale(1.08); }
 
-/* Koperta – STAŁE wymiary, wypełnia pozostałą przestrzeń */
+/* Koperta – WYŻSZA niż zdjęcia, wyśrodkowana pionowo, węższa */
 #zyczenia-koperta {
     flex: 1 1 auto;
-    height: 380px;         /* stała wysokość jak w podium */
-    min-height: 380px;
+    max-width: 620px;
+    height: 340px;               /* wyższa niż zdjęcia (300px) */
+    min-height: 340px;
     position: relative;
     cursor: pointer;
     border-radius: 12px;
@@ -398,12 +400,12 @@ body {
     z-index: 4;
 }
 .zk-zawartosc .zk-emoji {
-    font-size: clamp(40px, 8vmin, 80px);
+    font-size: clamp(36px, 7vmin, 72px);
     animation: zk-puls 1.8s ease-in-out infinite;
 }
 .zk-zawartosc h2 {
     color: #0b3d2e;
-    font-size: clamp(16px, 3.5vmin, 26px);
+    font-size: clamp(16px, 3.5vmin, 24px);
     margin: 10px 0 5px;
     font-family: Georgia, serif;
 }
@@ -447,7 +449,7 @@ body {
 }
 @keyframes zk-spadanie-snieg {
     0%   { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(420px) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
+    100% { transform: translateY(360px) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
 }
 
 /* ============================================================

@@ -271,7 +271,11 @@ body {
     box-shadow: 0 6px 16px rgba(100,181,246,.5);
 }
 
-/* ===== MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH ===== */
+/* ============================================================
+   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — PEŁNA SZEROKOŚĆ EKRANU
+   Układ ZAWSZE poziomy: zdjęcie | koperta | zdjęcie
+   (skalowany razem z całą stroną przez zoom w JS — jak podium)
+   ============================================================ */
 #zyczenia-blok {
     background: #fff;
     margin: 15px 0;
@@ -280,19 +284,26 @@ body {
     box-shadow: 0 3px 10px rgba(0,0,0,.08);
     overflow: hidden;
     padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 #zyczenia-uklad {
     display: flex;
+    flex-direction: row;          /* ZAWSZE poziomo — nigdy column */
+    flex-wrap: nowrap;            /* nigdy nie zawija pod kopertę */
     align-items: center;
     justify-content: center;
     gap: 20px;
     position: relative;
-    min-height: 380px;
+    width: 100%;
+    min-height: 400px;
 }
+
+/* Boczne zdjęcia – STAŁE wymiary jak w bloku podium */
 .zyczenia-bok {
     flex: 0 0 auto;
-    width: auto;
-    height: 340px;
+    width: 220px;          /* stała szerokość */
+    height: 360px;         /* stała wysokość */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -304,7 +315,7 @@ body {
     box-shadow: 0 3px 8px rgba(0,0,0,.1);
 }
 .zyczenia-bok img {
-    width: auto;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
@@ -312,10 +323,11 @@ body {
 }
 .zyczenia-bok:hover img { transform: scale(1.08); }
 
+/* Koperta – STAŁE wymiary, wypełnia pozostałą przestrzeń */
 #zyczenia-koperta {
     flex: 1 1 auto;
-    max-width: 560px;
-    min-height: 360px;
+    height: 380px;         /* stała wysokość jak w podium */
+    min-height: 380px;
     position: relative;
     cursor: pointer;
     border-radius: 12px;
@@ -439,7 +451,7 @@ body {
 }
 
 /* ============================================================
-   NAKŁADKA Z POCZTÓWKĄ (pojawia się płynnie, nie wyskakuje)
+   NAKŁADKA Z POCZTÓWKĄ
    ============================================================ */
 #zyczenia-overlay {
     position: fixed;
@@ -478,68 +490,8 @@ body {
     opacity: 1;
 }
 
-/* Przycisk Cofnij – widoczny TYLKO gdy nakładka jest pokazana */
-#zk-overlay-cofnij {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 10001;
-    padding: 12px 22px;
-    border: 2px solid #c9a227;
-    border-radius: 10px;
-    background: linear-gradient(to bottom, #fffdf7 0%, #f5edda 100%);
-    color: #0b3d2e;
-    font-size: 15px;
-    font-weight: bold;
-    font-family: Georgia, serif;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,.5);
-    transition: all .25s ease, opacity .3s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    /* domyślnie ukryty */
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-/* pokazujemy tylko gdy nakładka ma klasę .pokaz */
-body.zk-overlay-aktywna #zk-overlay-cofnij {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-#zk-overlay-cofnij:hover {
-    background: linear-gradient(to bottom, #ffd700 0%, #e6be00 100%);
-    border-color: #b8860b;
-    transform: translateY(-2px);
-}
-#zk-overlay-cofnij:active { transform: translateY(0) scale(.97); }
-
-@media (max-width: 900px) {
-    #zyczenia-uklad {
-        flex-direction: column;
-        min-height: auto;
-        gap: 12px;
-    }
-    .zyczenia-bok {
-        width: 100%;
-        height: 160px;
-        order: 2;
-    }
-    #zyczenia-koperta {
-        order: 1;
-        width: 100%;
-        min-height: 340px;
-        max-width: 100%;
-    }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-    #zyczenia-uklad { min-height: 280px; }
-    .zyczenia-bok { width: 120px; height: 240px; }
-    #zyczenia-koperta { min-height: 260px; }
-}
+/* UWAGA: brak media query zmieniającego układ na kolumnę.
+   Blok życzeń zawsze pozostaje poziomy i skaluje się razem z całą stroną. */
 </style>
 </head>
 <body>
@@ -607,7 +559,6 @@ body.zk-overlay-aktywna #zk-overlay-cofnij {
             <a href="licytacja/terminy_2027.html" class="btn">Harmonogram szczegółowy</a>
         </div>
     </div>
-</div>
 </div>
 
 <!-- PODIUM -->
@@ -806,9 +757,6 @@ body.zk-overlay-aktywna #zk-overlay-cofnij {
 <div id="zyczenia-overlay" aria-hidden="true">
   <img src="image/zyczenia.jpg" alt="Życzenia świąteczne od Klubu Brydża Sportowego Ustka" class="zk-pocztowka">
 </div>
-<button id="zk-overlay-cofnij" type="button" aria-label="Cofnij i zamknij pocztówkę">
-  ⬅ Cofnij
-</button>
 <!-- ===================== KONIEC NAKŁADKI ===================== -->
 
 <script>
@@ -882,20 +830,20 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
 });
 
 /* =====================================================================
-   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — logika
+   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — logika z historią przeglądarki
    ===================================================================== */
 (function () {
   const koperta   = document.getElementById('zyczenia-koperta');
   const sniegBox  = document.getElementById('zk-snieg');
   const overlay   = document.getElementById('zyczenia-overlay');
-  const cofnijBtn = document.getElementById('zk-overlay-cofnij');
   if (!koperta || !sniegBox || !overlay) return;
 
   let otwarta = false;
   let timeoutSnieg = null;
   let timeoutOverlay = null;
+  let historyPushed = false;
 
-  /* --- PŁATKI ŚNIEGU WEWNĄTRZ KOPERTY --- */
+  /* --- PŁATKI ŚNIEGU --- */
   function sypSnieg(czasMs) {
     const znaki = ['❄', '❅', '❆', '✻', '✼', '❉'];
     const start = performance.now();
@@ -918,9 +866,10 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
   /* --- RESET KOPERTY --- */
   function resetKoperty() {
     otwarta = false;
+    historyPushed = false;
     koperta.classList.remove('otwarta');
     overlay.classList.remove('pokaz');
-    document.body.classList.remove('zk-overlay-aktywna');
+    overlay.setAttribute('aria-hidden', 'true');
     sniegBox.innerHTML = '';
     if (timeoutSnieg) { clearInterval(timeoutSnieg); timeoutSnieg = null; }
     if (timeoutOverlay) { clearTimeout(timeoutOverlay); timeoutOverlay = null; }
@@ -931,27 +880,31 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
     if (otwarta) return;
     otwarta = true;
 
-    // 1) otwarcie koperty – bez zmiany szerokości
-    koperta.classList.add('otwarta');
+    history.pushState({ zyczenia: true }, '', window.location.href);
+    historyPushed = true;
 
-    // 2) płatki śniegu – sypią się przez 4 sekundy
+    koperta.classList.add('otwarta');
     timeoutSnieg = sypSnieg(4000);
 
-    // 3) po 3,5 s pocztówka pojawia się PŁYNNIE (fade-in + scale)
     timeoutOverlay = setTimeout(() => {
       overlay.classList.add('pokaz');
-      document.body.classList.add('zk-overlay-aktywna'); // pokazuje przycisk Cofnij
+      overlay.setAttribute('aria-hidden', 'false');
     }, 3500);
   }
 
-  /* --- COFNIJ (zamknij nakładkę, zresetuj kopertę) --- */
-  function cofnij() {
-    resetKoperty();
-  }
+  /* --- POWRÓT (Wstecz / gest w smartfonie) --- */
+  window.addEventListener('popstate', function () {
+    if (otwarta) {
+      resetKoperty();
+    }
+  });
 
-  if (cofnijBtn) {
-    cofnijBtn.addEventListener('click', cofnij);
-  }
+  /* --- Wejście na stronę z historii (bfcache) --- */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      resetKoperty();
+    }
+  });
 
   /* --- OTWIERANIE --- */
   koperta.addEventListener('click', rozerwij);
@@ -961,23 +914,12 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
   }, { passive: false });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && otwarta) {
-      cofnij();
-      return;
-    }
     if (otwarta) return;
     if (e.key === 'Enter' || e.key === ' ') {
       if (document.activeElement === koperta) {
         e.preventDefault();
         rozerwij();
       }
-    }
-  });
-
-  /* --- POWRÓT ZE STRONY Z ŻYCZENIAMI (przycisk Wstecz) --- */
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) {
-      resetKoperty();
     }
   });
 })();

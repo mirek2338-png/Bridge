@@ -287,12 +287,7 @@ body {
     justify-content: center;
     gap: 20px;
     position: relative;
-    min-height: 380px;
-}
-.zyczenia-bok {
-    flex: 0 0 auto;
-    width: auto;
-    height: 340px;
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
     display: flex;
     align-items: center;
     justify-content: center;
@@ -304,7 +299,7 @@ body {
     box-shadow: 0 3px 8px rgba(0,0,0,.1);
 }
 .zyczenia-bok img {
-    width: auto;
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
     height: 100%;
     object-fit: cover;
     display: block;
@@ -313,9 +308,7 @@ body {
 .zyczenia-bok:hover img { transform: scale(1.08); }
 
 #zyczenia-koperta {
-    flex: 1 1 auto;
-    max-width: 560px;
-    min-height: 360px;
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
     position: relative;
     cursor: pointer;
     border-radius: 12px;
@@ -478,6 +471,7 @@ body {
     opacity: 1;
 }
 
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
 #zk-overlay-cofnij {
     position: fixed;
     top: 20px;
@@ -493,10 +487,7 @@ body {
     font-family: Georgia, serif;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0,0,0,.5);
-    transition: all .25s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
 }
 #zk-overlay-cofnij:hover {
     background: linear-gradient(to bottom, #ffd700 0%, #e6be00 100%);
@@ -504,30 +495,7 @@ body {
     transform: translateY(-2px);
 }
 #zk-overlay-cofnij:active { transform: translateY(0) scale(.97); }
-
-@media (max-width: 900px) {
-    #zyczenia-uklad {
-        flex-direction: column;
-        min-height: auto;
-        gap: 12px;
-    }
-    .zyczenia-bok {
-        width: 100%;
-        height: 160px;
-        order: 2;
-    }
-    #zyczenia-koperta {
-        order: 1;
-        width: 100%;
-        min-height: 340px;
-        max-width: 100%;
-    }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-    #zyczenia-uklad { min-height: 280px; }
-    .zyczenia-bok { width: 120px; height: 240px; }
-    #zyczenia-koperta { min-height: 260px; }
-}
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
 </style>
 </head>
 <body>
@@ -547,6 +515,7 @@ body {
         <div>Admin: Mirek Całka kom.797 802 411 mail: mirek2338@gmail.com</div>
         <div>Admin: Olga Jackiewicz kom.669 375 189 mail: olga.jackiewicz@gmail.com</div>
     </div>
+
 </div>
 
 <!-- ===================== MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH ===================== -->
@@ -584,7 +553,7 @@ body {
 </div>
 <!-- ===================== KONIEC MODUŁU ŻYCZEŃ ===================== -->
 
-<!-- LICYTACJA -->
+<!-- Harmonogram -->
 <div class="turniej-blok">
     <div class="licytacja-tresc">
         <div class="data-turnieju">
@@ -592,10 +561,13 @@ body {
         </div>
         <div class="przyciski">
             <a href="licytacja/2027-turnieje-propozycja.html" class="btn">Harmonogram</a>
+            <a href="licytacja/terminy_2027.html" class="btn">Harmonogram szczegółowy</a>
         </div>
     </div>
 </div>
+</div>
 
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
 <!-- PODIUM -->
 <div class="blok-turnieju">
     <div class="podium-scena">
@@ -906,6 +878,7 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
     otwarta = false;
     koperta.classList.remove('otwarta');
     overlay.classList.remove('pokaz');
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
     sniegBox.innerHTML = '';
     if (timeoutSnieg) { clearInterval(timeoutSnieg); timeoutSnieg = null; }
     if (timeoutOverlay) { clearTimeout(timeoutOverlay); timeoutOverlay = null; }
@@ -925,6 +898,7 @@ document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
     // 3) po 3,5 s pocztówka pojawia się PŁYNNIE (fade-in + scale)
     timeoutOverlay = setTimeout(() => {
       overlay.classList.add('pokaz');
+ 432e5fc (Poprawki modułu życzeń: stałe wymiary koperty i zdjęć, usunięte media query)
     }, 3500);
   }
 

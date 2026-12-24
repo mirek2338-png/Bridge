@@ -386,8 +386,8 @@ body {
 
 /* Choinka – lewa część złotego podziału (1/φ² ≈ 38,2% szerokości) */
 .zk-choinka {
-    left: 6%;
-    bottom: 8%;
+    left: 8%; /*6%;*/
+    bottom: 10%; /*8%;*/
     font-size: clamp(46px, 9vmin, 96px);
     transform-origin: bottom center;
     animation: zk-choinka-sway 3.2s ease-in-out infinite;
@@ -399,8 +399,8 @@ body {
 
 /* Księżyc – prawa część złotego podziału (1/φ ≈ 61,8% od lewej) */
 .zk-ksiezyc {
-    left: 61.8%;
-    top: 12%;
+    left: 80%; /*61.8%;*/
+    top: 16%;
     font-size: clamp(40px, 8vmin, 88px);
     transform: translateX(-50%);
     animation: zk-ksiezyc-glow 4s ease-in-out infinite;
@@ -542,6 +542,44 @@ body {
     opacity: 1;
 }
 
+/* ============================================================
+   POPRAWKA: NA SMARTFONIE W PIONIE POCZTÓWKA WYPEŁNIA CAŁY EKRAN
+   Z ZACHOWANIEM PROPORCJI (object-fit: contain) — TAK JAK NA KOMPUTERZE
+   ============================================================ */
+@media (max-width: 768px) and (orientation: portrait) {
+    #zyczenia-overlay {
+        padding: 0;
+        background: #060e18;
+    }
+    #zyczenia-overlay img.zk-pocztowka {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
+        object-fit: contain;
+        border-radius: 0;
+    }
+}
+
+/* Dodatkowo: dowolny ekran w pionie (także tablety) */
+@media (orientation: portrait) {
+    #zyczenia-overlay {
+        padding: 0;
+        background: #060e18;
+    }
+    #zyczenia-overlay img.zk-pocztowka {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
+        object-fit: contain;
+    }
+}
+
 /* UWAGA: brak media query zmieniającego układ na kolumnę.
    Blok życzeń zawsze pozostaje poziomy i skaluje się razem z całą stroną. */
 </style>
@@ -552,7 +590,7 @@ body {
 <div class="naglowek-kontener">
     <div class="naglowek-logo">
         <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
-        <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
+        <img src="./image/choinka.jpg" alt="Herb Ustki" class="logo-ustka">
     </div>
     <div class="naglowek-tytul">
         <h1>&#x1F4C6; Nasz brydż<br>&nbsp;Ustka</h1>

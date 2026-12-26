@@ -128,7 +128,7 @@ body {
 .btn-regulamin:active { transform: translateY(0) scale(.98); }
 
 .zloty-tekst {
-    color: #38afe7; text-shadow: 1px 1px 1px rgba(0,0,0,.15);
+    color: #318ec9; text-shadow: 1px 1px 1px rgba(0,0,0,.15);  /* OSiR #38afe7; Ustka #318ec9;*/
     font-weight: bold; display: inline-block; padding-left: 15px; white-space: nowrap;
 }
 .przyciski { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -586,7 +586,7 @@ body {
 </head>
 <body>
 
-<!-- NAGŁÓWEK -->
+<!-- =============== NAGŁÓWEK ================== -->
 <div class="naglowek-kontener">
     <div class="naglowek-logo">
         <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
@@ -644,7 +644,7 @@ body {
 </div>
 <!-- ===================== KONIEC MODUŁU ŻYCZEŃ ===================== -->
 
-<!-- Harmonogram -->
+<!-- ================= HARMONOGRAM ================= -->
 <div class="turniej-blok">
     <div class="licytacja-tresc">
         <div class="data-turnieju">
@@ -657,7 +657,30 @@ body {
     </div>
 </div>
 
-<!-- PODIUM -->
+<!-- TURNIEJ Z LOGO -->
+<div class="turniej-blok z-logo">
+    <div class="turniej-tresc">
+        <div class="data-turnieju">
+            📆 Turniej 2027-01-05           <span class="zloty-tekst">45. Grand Prix o Puchar Burmistrza Ustka 2027 </span>
+        </div>
+        <div class="przyciski">
+            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2027_01_24_wyniki_122.txt" class="btn">Wyniki</a>
+            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2027_01_24_historia_122.txt" class="btn">Historia</a>
+            <a href="turnieje/1208UF.html" class="btn">Długa Fala</a>
+            <a href="https://brydzslupski.pl/moduly/kalendarz/pliki/2027_01_24_protokoly_122.txt" class="btn">Protokóły</a>
+            <a href="Archiwa/Biuletyn/2027_01_05/1124UB.html" class="btn btn-przesuniety">Boguś omawia</a>
+            <a href="shared/Reg45Ustka.html" class="btn">Regulamin</a>
+            <a href="shared/Ikona na telefonie.html" class="btn">Ikona na telefonie</a>
+        </div>
+    </div>
+    <div class="logo-sponsora-kontener">
+        <img src="image/herb_ustka.svg" alt="Logo sponsora" class="logo-sponsora">
+    </div>
+</div>
+ </div>
+</div>
+
+<!-- =============== PODIUM ============= -->
 <div class="blok-turnieju">
     <div class="podium-scena">
         <div class="pole-tekstowe pole-lewe pole-klikalne"
@@ -679,6 +702,7 @@ body {
 </div>
 
 <!-- ARCHIWUM -->
+
 <div class="turniej-blok">
     <div class="data-turnieju">📦 Archiwum turniejów i nie tylko</div>
     <div class="przyciski">
@@ -688,61 +712,21 @@ body {
         <a href="https://brydzslupski.pl/" class="btn btn-przesuniety" target="_blank" rel="noopener">🔗 STB Słupsk</a>
     </div>
 
-    <!-- ===== BIULETYN ===== -->
+    <!-- ===== BIULETYN w chmurze ===== -->
     <div id="biuletyn-archiwum" class="archiwum-content" hidden>
         <div class="folder-tree">
-            <button class="folder-toggle">📂 2026_01_09</button>
-            <div class="folder-content" hidden>
-                <ul class="file-list">
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0310UB.html">0310UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0317UB.html">0317UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0324UB.html">0324UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0331UB.html">0331UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0414UB.html">0414UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0421UB.html">0421UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0428UB.html">0428UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0505UB.html">0505UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0512UB.html">0512UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0519UB.html">0519UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0526UB.html">0526UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0602UB.html">0602UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0609UB.html">0609UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0616UB.html">0616UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0623UB.html">0623UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0630UB.html">0630UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0707UB.html">0707UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0714UB.html">0714UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0721UB.html">0721UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0728UB.html">0728UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0804UB.html">0804UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0811UB.html">0811UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0818UB.html">0818UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0825UB.html">0825UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0901UB.html">0901UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_01_09/0908UB.html">0908UB.html</a></li>
-                </ul>
-            </div>
-
-            <button class="folder-toggle">📂 2026_09_12</button>
-            <div class="folder-content" hidden>
-                <ul class="file-list">
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/0929UB.html">0929UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1006UB.html">1006UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1013UB.html">1013UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1020UB.html">1020UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1027UB.html">1027UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1103UB.html">1103UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1110UB.html">1110UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1117UB.html">1117UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1124UB.html">1124UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1201UB.html">1201UB.html</a></li>
-                    <li><a href="Archiwa/Biuletyn/2026_09_12/1208UB.html">1208UB.html</a></li>
-                </ul>
-            </div>
-        </div>
+                <a href="https://drive.google.com/drive/folders/1NrqVM5D5Vf8VqMSpXJlPUdGYUVCH7vDa?usp=drive_link?usp=sharing"
+           target="_blank" rel="noopener"
+           class="folder-toggle"
+           style="text-decoration:none;">
+           📂 Biuletyn 2025 i 2026
+        </a>
     </div>
 
+</div>
+
     <!-- ===== DŁUGA FALA ===== -->
+    
     <div id="dluga-archiwum" class="archiwum-content" hidden>
         <div class="folder-tree">
             <button class="folder-toggle">📂 2025</button>
@@ -763,71 +747,19 @@ body {
         </div>
     </div>
 
-    <!-- ===== ZDJĘCIA ===== -->
-    <div id="zdjecia-archiwum" class="archiwum-content" hidden>
-        <div class="folder-tree">
-            <button class="folder-toggle">📂 19 Lubicz 2026</button>
-            <div class="folder-content" hidden>
-                <div class="galeria-zdjec">
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/01.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/01.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/05.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/05.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/04.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/04.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/03.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/03.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/07.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/07.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/08.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/08.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/02.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/02.jpg" alt="19 GP Lubicz">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/19-GP-Lubicz/06.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/19-GP-Lubicz/06.jpg" alt="19 GP Lubicz">
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="folder-tree">
-            <button class="folder-toggle">📂 7 GP OSiR</button>
-            <div class="folder-content" hidden>
-                <div class="galeria-zdjec">
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/00.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/00.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/01.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/01.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/02.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/02.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/03.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/03.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/04.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/04.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/06.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/06.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.jpg" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.jpg" alt="7 GP OSiR">
-                    </a>
-                    <a href="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.png" target="_blank" rel="noopener">
-                        <img src="zdjęcia/zdjęcia-2026/7-GP-OSiR/zz.png" alt="7 GP OSiR">
-                    </a>
-                </div>
-            </div>
-        </div>
+    <!-- ===== ZDJĘCIA w chmurze ===== -->
+
+<div id="zdjecia-archiwum" class="archiwum-content" hidden>
+
+    <div class="folder-tree">
+                <a href="https://drive.google.com/drive/folders/1O4_T1gPLF98hIyJec6gvQFZb3SU2M8-8?usp=sharing"
+           target="_blank" rel="noopener"
+           class="folder-toggle"
+           style="text-decoration:none;">
+           📂 Zdjęcia 2026
+        </a>
     </div>
+
 </div>
 
 <!-- STOPKA -->

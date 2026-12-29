@@ -54,13 +54,22 @@ body {
 }
 .logo-nbu:hover { transform: scale(1.05); }
 
+/* === NOWA REGUŁA: logo + napis w poziomie === */
+.naglowek-tytul {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
 .naglowek-tytul h1 {
     font-size: 26px;
     color: #2c3e50;
     text-shadow: 1px 1px 2px rgba(0,0,0,.1);
     white-space: nowrap;
-    text-align: center;
+    text-align: center;      /* było: center */
     line-height: 1.2;
+    margin: 0;             /* usuwa domyślny margines h1 */
 }
 .naglowek-dane {
     display: flex;
@@ -608,7 +617,7 @@ body.start-png-aktywna {
   <img src="image/Olga-zaproszenie.png" alt="Nasz brydż Ustka" class="start-png-img">
 </div>
 
-<!-- =============== NAGŁÓWEK ================== -->
+<!-- =============== NAGŁÓWEK &#x1F4C6;================== -->
 <div class="naglowek-kontener">
     <div class="naglowek-logo">
         <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
@@ -617,7 +626,7 @@ body.start-png-aktywna {
     </div>
     <div class="naglowek-tytul">
         <img src="./image/logonbu4.png" alt="logo" class="logo-nbu">
-        <!--<h1>&#x1F4C6; Nasz brydż<br>&nbsp;Ustka</h1>-->
+        <h1> Nasz brydż<br>Ustka</h1> 
     </div>
     <div class="naglowek-dane">
         <div>Prezes: Leszek Dunia kom.602 478 116 mail: leszek.dunia@onet.eu</div>

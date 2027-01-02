@@ -43,8 +43,7 @@ body {
     object-fit: contain;
 }
 .logo-ustka:hover,
-.logo-sponsor-naglowek:hover { transform: scale(1.05); 
-}
+.logo-sponsor-naglowek:hover { transform: scale(1.05); }
 .logo-nbu {
     height: 100px;
     width: auto;
@@ -54,22 +53,20 @@ body {
 }
 .logo-nbu:hover { transform: scale(1.05); }
 
-/* === NOWA REGUŁA: logo + napis w poziomie === */
 .naglowek-tytul {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: nowrap;
 }
-
 .naglowek-tytul h1 {
     font-size: 26px;
     color: #2c3e50;
     text-shadow: 1px 1px 2px rgba(0,0,0,.1);
     white-space: nowrap;
-    text-align: center;      /* było: center */
+    text-align: center;
     line-height: 1.2;
-    margin: 0;             /* usuwa domyślny margines h1 */
+    margin: 0;
 }
 .naglowek-dane {
     display: flex;
@@ -186,58 +183,6 @@ body {
 }
 .logo-sponsora { height: 80px; width: auto; object-fit: contain; display: block; transition: transform .3s; }
 
-/* ===== PODIUM ===== */
-.blok-turnieju {
-    display: block; width: 100%; box-sizing: border-box;
-    background: #8c9aa9; border-radius: 10px; padding: 10px; overflow: hidden;
-    margin: 15px 0;
-}
-.podium-scena {
-    display: flex; align-items: center; justify-content: center; gap: 20px;
-}
-.pole-tekstowe h3,
-.pole-tekstowe p { white-space: nowrap; }
-.pole-tekstowe {
-    flex: 1; display: flex; flex-direction: column; justify-content: center;
-    background: #755188; color: #F5F5DC; border: 1px solid #1E293B;
-    border-radius: 8px; padding: 18px 22px;
-    box-shadow: 0 2px 8px rgba(15,23,42,.15); transition: all .3s;
-}
-.pole-tekstowe h3 {
-    color: #FFD700; margin: 0 0 8px 0; font-size: 1.1rem;
-    letter-spacing: .5px; text-transform: uppercase;
-}
-.pole-tekstowe p { margin: 0; line-height: 1.5; font-size: .95rem; }
-.pole-lewe  { text-align: right; }
-.pole-prawe { text-align: left;  }
-.pole-tekstowe.pole-klikalne { cursor: pointer; user-select: none; }
-.pole-tekstowe.pole-klikalne:hover {
-    border-color: #FFD700;
-    box-shadow: 0 4px 14px rgba(255,215,0,.35);
-    transform: translateY(-2px);
-}
-.pole-tekstowe.pole-klikalne:active { transform: translateY(0) scale(.99); }
-.pole-tekstowe.pole-klikalne:focus-visible { outline: 2px solid #FFD700; outline-offset: 3px; }
-
-.zdjecia-zwyciezcow-kontener {
-    display: flex; align-items: flex-end; justify-content: center;
-    gap: 12px; background: #f3edf6; padding: 15px 18px;
-    border-left: 2px solid #e0e0e0; border-radius: 8px;
-    margin: 12px 0; flex-shrink: 0; transition: all .3s;
-}
-.zdjecie-zwyciezcy {
-    width: auto; object-fit: cover; display: block; border-radius: 8px;
-    border: 3px solid #ccc; box-shadow: 0 3px 8px rgba(0,0,0,.15);
-    transition: transform .3s, box-shadow .3s; cursor: pointer;
-}
-.zdjecie-zwyciezcy:hover { transform: scale(1.08) translateY(-4px); }
-.zdjecie-zwyciezcy.zloto  { height: 115px; border-color: #FFD700;
-    box-shadow: 0 0 15px rgba(255,215,0,.7), 0 4px 10px rgba(0,0,0,.2); }
-.zdjecie-zwyciezcy.srebro { height:  95px; border-color: #C0C0C0;
-    box-shadow: 0 0 12px rgba(192,192,192,.7), 0 4px 10px rgba(0,0,0,.2); }
-.zdjecie-zwyciezcy.braz   { height:  75px; border-color: #CD7F32;
-    box-shadow: 0 0 10px rgba(205,127,50,.7), 0 4px 10px rgba(0,0,0,.2); }
-
 /* ===== ARCHIWUM ===== */
 .archiwum-content {
     margin-top: 15px; padding: 15px; background: #f8f9fa;
@@ -264,369 +209,19 @@ body {
     background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 100%) !important;
     border-color: #64b5f6 !important;
 }
-
-/* ===== GALERIA ZDJĘĆ ===== */
-.galeria-zdjec {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
-    margin: 12px 0;
-}
-.galeria-zdjec a { display: block; line-height: 0; }
-.galeria-zdjec img {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid #ddd;
-    box-shadow: 0 2px 6px rgba(0,0,0,.12);
-    transition: transform .25s, box-shadow .25s, border-color .25s;
-    cursor: pointer;
-}
-.galeria-zdjec img:hover {
-    transform: scale(1.05) translateY(-2px);
-    border-color: #64b5f6;
-    box-shadow: 0 6px 16px rgba(100,181,246,.5);
-}
-
-/* ============================================================
-   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — PEŁNA SZEROKOŚĆ EKRANU
-   ============================================================ */
-#zyczenia-blok {
-    background: #fff;
-    margin: 15px 0;
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,.08);
-    overflow: hidden;
-    padding: 20px;
-    width: 100%;
-    box-sizing: border-box;
-}
-#zyczenia-uklad {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    position: relative;
-    width: 100%;
-    height: 340px;
-    min-height: 340px;
-}
-
-.zyczenia-bok {
-    flex: 0 0 auto;
-    width: 220px;
-    height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #e9ecef;
-    border: 2px solid #e0e0e0;
-    box-shadow: 0 3px 8px rgba(0,0,0,.1);
-}
-.zyczenia-bok img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .4s ease;
-}
-.zyczenia-bok:hover img { transform: scale(1.08); }
-
-#zyczenia-koperta {
-    flex: 1 1 auto;
-    max-width: 620px;
-    height: 340px;
-    min-height: 340px;
-    position: relative;
-    cursor: pointer;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform .25s ease;
-}
-#zyczenia-koperta:hover { transform: translateY(-3px); }
-#zyczenia-koperta:focus-visible {
-    outline: 3px solid #38afe7;
-    outline-offset: 4px;
-}
-
-.zk-nocne-niebo {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 70% 15%, #fff, transparent),
-        radial-gradient(1px 1px at 40% 60%, #fff, transparent),
-        radial-gradient(2px 2px at 85% 45%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 10% 80%, #fff, transparent),
-        radial-gradient(1px 1px at 60% 75%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 30% 90%, #fff, transparent),
-        radial-gradient(1px 1px at 90% 85%, #fff, transparent),
-        linear-gradient(180deg, #0a1a3a 0%, #142a52 45%, #1e3a6b 100%);
-    opacity: 0;
-    transition: opacity .5s ease;
-    z-index: 1;
-    pointer-events: none;
-}
-#zyczenia-koperta.otwarta .zk-nocne-niebo { opacity: 1; }
-
-.zk-zlota-scena {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .6s ease .35s;
-}
-#zyczenia-koperta.otwarta .zk-zlota-scena { opacity: 1; }
-
-.zk-choinka,
-.zk-ksiezyc {
-    position: absolute;
-    line-height: 1;
-    filter: drop-shadow(0 0 10px rgba(255, 220, 120, .85));
-    will-change: transform;
-}
-
-.zk-choinka {
-    left: 8%;
-    bottom: 10%;
-    font-size: clamp(46px, 9vmin, 96px);
-    transform-origin: bottom center;
-    animation: zk-choinka-sway 3.2s ease-in-out infinite;
-}
-@keyframes zk-choinka-sway {
-    0%, 100% { transform: rotate(-2deg) scale(1); }
-    50%      { transform: rotate(2deg) scale(1.03); }
-}
-
-.zk-ksiezyc {
-    left: 80%;
-    top: 16%;
-    font-size: clamp(40px, 8vmin, 88px);
-    transform: translateX(-50%);
-    animation: zk-ksiezyc-glow 4s ease-in-out infinite;
-}
-@keyframes zk-ksiezyc-glow {
-    0%, 100% { transform: translateX(-50%) scale(1);   filter: drop-shadow(0 0 10px rgba(255,235,150,.8)); }
-    50%      { transform: translateX(-50%) scale(1.06); filter: drop-shadow(0 0 18px rgba(255,235,150,1)); }
-}
-
-.zk-polowa {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    background: #ecf0a2;
-    border: 3px solid #c9a227;
-    transition: transform 1s cubic-bezier(.7,0,.3,1);
-    overflow: hidden;
-    z-index: 3;
-}
-.zk-polowa.gora {
-    top: 0;
-    border-bottom: none;
-    border-radius: 12px 12px 0 0;
-}
-.zk-polowa.dol {
-    bottom: 0;
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-}
-
-.zk-zawartosc {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    pointer-events: none;
-    transition: opacity .4s ease;
-    padding: 15px;
-    z-index: 4;
-}
-.zk-zawartosc .zk-emoji {
-    font-size: clamp(36px, 7vmin, 72px);
-    animation: zk-puls 1.8s ease-in-out infinite;
-}
-.zk-zawartosc h2 {
-    color: #0b3d2e;
-    font-size: clamp(16px, 3.5vmin, 24px);
-    margin: 10px 0 5px;
-    font-family: Georgia, serif;
-}
-.zk-zawartosc p {
-    color: #666;
-    font-size: clamp(12px, 2.2vmin, 15px);
-    font-style: italic;
-    margin: 0;
-    font-family: Georgia, serif;
-}
-@keyframes zk-puls {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.1); }
-}
-#zyczenia-koperta.otwarta .zk-polowa.gora { transform: translateY(-100%); }
-#zyczenia-koperta.otwarta .zk-polowa.dol  { transform: translateY(100%); }
-#zyczenia-koperta.otwarta .zk-zawartosc   { opacity: 0; }
-#zyczenia-koperta.otwarta { pointer-events: none; }
-
-#zk-snieg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    z-index: 2;
-    pointer-events: none;
-    border-radius: 12px;
-    display: none;
-}
-#zyczenia-koperta.otwarta #zk-snieg { display: block; }
-
-.zk-platek {
-    position: absolute;
-    top: -10%;
-    color: #fff;
-    user-select: none;
-    will-change: transform, opacity;
-    animation: zk-spadanie-snieg linear forwards;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
-    text-shadow: 0 0 6px rgba(255,255,255,.8);
-}
-@keyframes zk-spadanie-snieg {
-    0%   { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(360px) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
-}
-
-/* ============================================================
-   NAKŁADKA Z POCZTÓWKĄ
-   ============================================================ */
-#zyczenia-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 15, 35, .92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .9s ease;
-    padding: 12px;
-    box-sizing: border-box;
-}
-#zyczenia-overlay.pokaz {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-#zyczenia-overlay img.zk-pocztowka {
-    width: 100vw;
-    height: 100vh;
-    max-width: 100vw;
-    max-height: 100vh;
-    object-fit: contain;
-    border-radius: 0;
-    box-shadow: none;
-    border: none;
-    background: transparent;
-    transform: scale(.82) translateY(30px);
-    opacity: 0;
-    transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s ease;
-}
-#zyczenia-overlay.pokaz img.zk-pocztowka {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-}
-
-@media (max-width: 768px) and (orientation: portrait) {
-    #zyczenia-overlay {
-        padding: 0;
-        background: #060e18;
-    }
-    #zyczenia-overlay img.zk-pocztowka {
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        max-width: 100vw;
-        max-height: 100vh;
-        max-height: 100dvh;
-        object-fit: contain;
-        border-radius: 0;
-    }
-}
-
-@media (orientation: portrait) {
-    #zyczenia-overlay {
-        padding: 0;
-        background: #060e18;
-    }
-    #zyczenia-overlay img.zk-pocztowka {
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        max-width: 100vw;
-        max-height: 100vh;
-        max-height: 100dvh;
-        object-fit: contain;
-    }
-}
-
-/* ============================================================
-   NAKŁADKA STARTOWA Z PNG (15 SEKUNDY)
-   ============================================================ 
-#start-png-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: #060e18;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    transition: opacity .6s ease;
-    pointer-events: all;
-}
-#start-png-overlay.ukryj {
-    opacity: 0;
-    pointer-events: none;
-}
-#start-png-overlay .start-png-img {
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    object-fit: contain;
-    display: block;
-}
-body.start-png-aktywna {
-    overflow: hidden;
-}       */
 </style>
 </head>
 <body>
 
-<!-- =============== NAKŁADKA STARTOWA Z PNG (15 s) =============== 
-<div id="start-png-overlay" aria-hidden="true">
-  <img src="image/Olga-zaproszenie.png" alt="Nasz brydż Ustka" class="start-png-img">
-</div> -->
-
-<!-- =============== NAGŁÓWEK &#x1F4C6;================== -->
+<!-- =============== NAGŁÓWEK ================== -->
 <div class="naglowek-kontener">
     <div class="naglowek-logo">
         <img src="./image/herb_ustka.svg" alt="Herb Ustki" class="logo-ustka">
         <img src="./image/choinka.jpg" alt="Choinka" class="logo-ustka">
-        
     </div>
     <div class="naglowek-tytul">
         <img src="./image/logonbu4.png" alt="logo" class="logo-nbu">
-        <h1> Nasz Brydż<br>Ustka</h1> 
+        <h1> Nasz Brydż<br>Ustka</h1>
     </div>
     <div class="naglowek-dane">
         <div>Prezes: Leszek Dunia kom.602 478 116 mail: leszek.dunia@onet.eu</div>
@@ -635,43 +230,6 @@ body.start-png-aktywna {
         <div>Admin: Olga Jackiewicz kom.669 375 189 mail: olga.jackiewicz@gmail.com</div>
     </div>
 </div>
-
-<!-- ===================== MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH ===================== -->
-<div id="zyczenia-blok">
-  <div id="zyczenia-uklad">
-
-    <div class="zyczenia-bok">
-      <img src="image/Ustka.jpg" alt="Turniej">
-    </div>
-
-    <div id="zyczenia-koperta" tabindex="0" role="button"
-         aria-label="Kliknij lub naciśnij Enter, aby rozerwać kopertę">
-
-      <div class="zk-nocne-niebo"></div>
-      <div id="zk-snieg"></div>
-
-      <div class="zk-zlota-scena" aria-hidden="true">
-        <div class="zk-choinka">🎄</div>
-        <div class="zk-ksiezyc">🌙</div>
-      </div>
-
-      <div class="zk-polowa gora"></div>
-      <div class="zk-polowa dol"></div>
-
-      <div class="zk-zawartosc">
-        <span class="zk-emoji">💌</span>
-        <h2>Życzenia świąteczne</h2>
-        <p>Kliknij lub naciśnij <strong>Enter</strong>, aby rozerwać kopertę</p>
-      </div>
-    </div>
-
-    <div class="zyczenia-bok">
-      <img src="image/Ustka.jpg" alt="Turniej">
-    </div>
-
-  </div>
-</div>
-<!-- ===================== KONIEC MODUŁU ŻYCZEŃ ===================== -->
 
 <!-- ================= HARMONOGRAM ================= -->
 <div class="turniej-blok">
@@ -707,27 +265,6 @@ body.start-png-aktywna {
     </div>
 </div>
 
-<!-- =============== PODIUM ============= -->
-<div class="blok-turnieju">
-    <div class="podium-scena">
-        <div class="pole-tekstowe pole-lewe pole-klikalne"
-             data-plik="Archiwa/Dluga_fala/2026/1208UF.html" tabindex="0" role="button">
-            <h3>Podium 7 Grand Prix OSiR</h3>
-            <p>1 miejsce Olga<br>2 miejsce Boguś<br>3 miejsce Andrzej</p>
-        </div>
-        <div class="zdjecia-zwyciezcow-kontener">
-            <img src="Podium/Olga.png" alt="I miejsce – Olga"  class="zdjecie-zwyciezcy zloto">
-            <img src="Podium/Boguś.png"  alt="II miejsce – Boguś"  class="zdjecie-zwyciezcy srebro">
-            <img src="Podium/Andrzej.png"   alt="III miejsce – Andrzej" class="zdjecie-zwyciezcy braz">
-        </div>
-        <div class="pole-tekstowe pole-prawe pole-klikalne"
-             data-plik="Archiwa/Dluga_fala/2026/1208UF.html" tabindex="0" role="button">
-            <h3>Suma pdf z 8 turniejów</h3>
-            <p>....179<br>....176<br>....171</p>
-        </div>
-    </div>
-</div>
-
 <!-- ARCHIWUM -->
 <div class="turniej-blok">
     <div class="data-turnieju">📦 Archiwum turniejów i nie tylko</div>
@@ -744,7 +281,7 @@ body.start-png-aktywna {
                target="_blank" rel="noopener"
                class="folder-toggle"
                style="text-decoration:none;">
-               📂 Biuletyn 2025 i 2026
+               📂 Biuletyn 2026
             </a>
         </div>
     </div>
@@ -798,11 +335,6 @@ body.start-png-aktywna {
     <div class="stopka-prawa">
         <div class="qr-box"><img src="image/qr-kod.jpg" alt="Kod QR"></div>
     </div>
-</div>
-
-<!-- ===================== NAKŁADKA Z POCZTÓWKĄ ===================== -->
-<div id="zyczenia-overlay" aria-hidden="true">
-  <img src="image/zyczenia.jpg" alt="Życzenia świąteczne od Klubu Brydża Sportowego Ustka" class="zk-pocztowka">
 </div>
 
 <script>
@@ -878,130 +410,6 @@ document.querySelectorAll('.folder-toggle').forEach(function (button) {
         }
     });
 });
-
-/* ---- Fioletowe pola ---- */
-document.querySelectorAll('.pole-klikalne').forEach(function (pole) {
-    var otworz = function () {
-        var plik = pole.getAttribute('data-plik');
-        if (plik) window.location.href = plik;
-    };
-    pole.addEventListener('click', otworz);
-    pole.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); otworz(); }
-    });
-});
-
-/* =====================================================================
-   MODUŁ ŻYCZEŃ ŚWIĄTECZNYCH — logika z historią przeglądarki
-   ===================================================================== */
-(function () {
-  const koperta   = document.getElementById('zyczenia-koperta');
-  const sniegBox  = document.getElementById('zk-snieg');
-  const overlay   = document.getElementById('zyczenia-overlay');
-  if (!koperta || !sniegBox || !overlay) return;
-
-  let otwarta = false;
-  let timeoutSnieg = null;
-  let timeoutOverlay = null;
-  let historyPushed = false;
-
-  function sypSnieg(czasMs) {
-    const znaki = ['❄', '❅', '❆', '✻', '✼', '❉'];
-    const start = performance.now();
-    const interwal = setInterval(() => {
-      const p = document.createElement('span');
-      p.className = 'zk-platek';
-      p.textContent = znaki[Math.floor(Math.random() * znaki.length)];
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.fontSize = (12 + Math.random() * 22) + 'px';
-      p.style.animationDuration = (1.5 + Math.random() * 2) + 's';
-      p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
-      p.style.opacity = 0.7 + Math.random() * 0.3;
-      sniegBox.appendChild(p);
-      setTimeout(() => p.remove(), 4000);
-      if (performance.now() - start > czasMs) clearInterval(interwal);
-    }, 60);
-    return interwal;
-  }
-
-  function resetKoperty() {
-    otwarta = false;
-    historyPushed = false;
-    koperta.classList.remove('otwarta');
-    overlay.classList.remove('pokaz');
-    overlay.setAttribute('aria-hidden', 'true');
-    sniegBox.innerHTML = '';
-    if (timeoutSnieg) { clearInterval(timeoutSnieg); timeoutSnieg = null; }
-    if (timeoutOverlay) { clearTimeout(timeoutOverlay); timeoutOverlay = null; }
-  }
-
-  function rozerwij() {
-    if (otwarta) return;
-    otwarta = true;
-
-    try {
-      history.pushState({ zyczenia: true }, '', window.location.href);
-    } catch (e) { /* ignoruj */ }
-    historyPushed = true;
-
-    koperta.classList.add('otwarta');
-    timeoutSnieg = sypSnieg(4000);
-
-    timeoutOverlay = setTimeout(() => {
-      overlay.classList.add('pokaz');
-      overlay.setAttribute('aria-hidden', 'false');
-    }, 3500);
-  }
-
-  window.addEventListener('popstate', function () {
-    if (otwarta) {
-      resetKoperty();
-    }
-  });
-
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) {
-      resetKoperty();
-    }
-  });
-
-  koperta.addEventListener('click', rozerwij);
-  koperta.addEventListener('touchend', (e) => {
-    e.preventDefault();
-    rozerwij();
-  }, { passive: false });
-
-  document.addEventListener('keydown', (e) => {
-    if (otwarta) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      if (document.activeElement === koperta) {
-        e.preventDefault();
-        rozerwij();
-      }
-    }
-  });
-})();
-
-/* =====================================================================
-   NAKŁADKA STARTOWA Z PNG — znika po 3 sekundach
-   ===================================================================== 
-(function () {
-  var overlay = document.getElementById('start-png-overlay');
-  if (!overlay) return;
-
-  document.body.classList.add('start-png-aktywna');
-
-  setTimeout(function () {
-    overlay.classList.add('ukryj');
-    document.body.classList.remove('start-png-aktywna');
-
-    setTimeout(function () {
-      if (overlay && overlay.parentNode) {
-        overlay.parentNode.removeChild(overlay);
-      }
-    }, 700);
-  }, 15000);
-})(); */
 </script>
 
 </body>
